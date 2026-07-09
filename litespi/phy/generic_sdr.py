@@ -79,6 +79,8 @@ class LiteSPISDRPHYCore(LiteXModule):
         # Determine SPI Bus width and DQs.
         if hasattr(pads, "mosi"):
             bus_width = 1
+        elif hasattr(pads, "dq_oe"):
+            bus_width = len(pads.dq_oe)
         else:
             bus_width = len(pads.dq)
         assert bus_width in [1, 2, 4, 8]
@@ -112,6 +114,10 @@ class LiteSPISDRPHYCore(LiteXModule):
                 i = pads.miso,
                 o = dq_i[1]
             )
+        elif hasattr(pads, "dq_oe"):
+            dq_o  = pads.dq_o
+            dq_i  = pads.dq_i
+            dq_oe = pads.dq_oe
         else:
             dq_o  = Signal().like(pads.dq)
             dq_i  = Signal().like(pads.dq)
