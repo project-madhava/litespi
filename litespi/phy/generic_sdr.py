@@ -115,9 +115,14 @@ class LiteSPISDRPHYCore(LiteXModule):
                 o = dq_i[1]
             )
         elif hasattr(pads, "dq_oe"):
-            dq_o  = pads.dq_o
-            dq_i  = pads.dq_i
-            dq_oe = pads.dq_oe
+            self.dq_o = dq_o  = Signal().like(pads.dq_o)
+            self.dq_i = dq_i  = Signal().like(pads.dq_i)
+            self.dq_oe = dq_oe = Signal().like(pads.dq_oe)
+            self.comb += [
+                pads.dq_oe.eq(dq_oe),
+                pads.dq_o.eq(dq_o),
+                dq_i.eq(pads.dq_i)
+            ]
         else:
             dq_o  = Signal().like(pads.dq)
             dq_i  = Signal().like(pads.dq)
